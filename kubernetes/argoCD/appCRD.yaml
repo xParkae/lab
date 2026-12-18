@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: guestbook-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: <RepoToURL>
+    targetRevision: HEAD
+    path: guestbook
+
+  destination:
+    server: <Internal K8 Server>
+    namespace: guestbook-prod
